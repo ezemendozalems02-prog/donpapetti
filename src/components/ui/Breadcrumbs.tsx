@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+export type Crumb = { label: string; href?: string };
+
+export function Breadcrumbs({ items, light = false }: { items: Crumb[]; light?: boolean }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: c.href } : {}) })),
+  };
+  return (
+    <nav aria-label="Migas de pan" className={`text-[0.72rem] font-medium tracking-wide ${light ? "text-crema/80" : "text-tinta-soft"}`}>
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {items.map((c, i) => (
+          <li key={i} className="flex items-center gap-1.5">
+            {i > 0 && <ChevronRight size={12} className="opacity-50" aria-hidden />}
+            {c.href && i < items.length - 1 ? (
+              <Link href={c.href} className="link-underline hover:text-bordo">
+                {c.label}
+              </Link>
+            ) : (
+              <span aria-current={i === items.length - 1 ? "page" : undefined} className={light ? "text-crema" : "text-tinta"}>
+                {c.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </nav>
+  );
+}
