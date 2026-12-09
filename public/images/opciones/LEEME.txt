@@ -1,0 +1,14 @@
+Imagenes de opciones de cada categoria.
+
+Guarda aca la imagen de cada categoria con el nombre de la categoria (slug) y extension .jpg, .png o .webp. Ejemplos:
+  papel-afiche.jpg
+  cartulina-lisa.jpg
+  sobres-blancos.png
+  preimpresos.jpg   (Papeles texturizados)
+
+Slugs: papel-regalo-navidad, papel-regalo, preimpresos, kraft, resmitas-notas,
+papel-afiche, cartulina-lisa, cartulina-bifaz, papel-forrar, sobres-bolsa,
+sobres-bolsa-estampados, sobres-multicolor, sobres-nat, sobres-blancos,
+metalizados, etiquetas
+
+Al entrar a la categoria, el sitio muestra esa imagen automaticamente.

@@ -1,5 +1,7 @@
 import "server-only";
 import { cache } from "react";
+import fs from "node:fs";
+import path from "node:path";
 import { publicClient } from "./supabase/public";
 import { FAMILIES, SEED_CATEGORIES, SEED_PRODUCTS } from "./catalog/seed";
 import { DEFAULT_SETTINGS } from "./settings";
@@ -77,7 +79,25 @@ export function rowToProduct(r: Row, categorySlug: string): Product {
 
 export const getFamilies = (): Family[] => FAMILIES;
 
-export const getCategories = cache(async (): Promise<Category[]> => {
+/** Busca public/images/opciones/<slug>.(jpg|jpeg|png|webp|avif) para cada categoría. */
+function withOptionsImages(cats: Category[]): Category[] {
+  const dir = path.join(process.cwd(), "public", "images", "opciones");
+  let files: string[] = [];
+  try {
+    files = fs.readdirSync(dir);
+  } catch {
+    return cats;
+  }
+  return cats.map((c) => {
+    if (c.options_image) return c;
+    const file = files.find((f) => /.(jpe?g|png|webp|avif)$/i.test(f) && f.replace(/.[^.]+$/, "").toLowerCase() === c.slug);
+    return file ? { ...c, options_image: `/images/opciones/${file}` } : c;
+  });
+}
+
+export const getCategories = cache(async (): Promise<Category[]> => withOptionsImages(await loadCategories()));
+
+const loadCategories = async (): Promise<Category[]> => {
   const sb = publicClient();
   if (!sb) return SEED_CATEGORIES;
   const { data, error } = await sb.from("categories").select("*").eq("active", true).order("position");
@@ -86,7 +106,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
     return SEED_CATEGORIES;
   }
   return (data ?? []).map(rowToCategory);
-});
+};
 
 export const getCategory = cache(async (slug: string) => {
   const cats = await getCategories();
