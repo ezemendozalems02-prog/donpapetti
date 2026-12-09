@@ -12,8 +12,6 @@ const WHOLESALE: Field[] = [
   { name: "business_name", label: "Nombre del comercio", required: true, autoComplete: "organization", half: true },
   { name: "location", label: "Localidad", required: true, autoComplete: "address-level2", half: true },
   { name: "phone", label: "Teléfono", type: "tel", required: true, autoComplete: "tel", half: true },
-  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true },
-  { name: "business_type", label: "Tipo de negocio", type: "select", required: true, half: true, options: ["Librería", "Papelería", "Regalería", "Distribuidor", "Comercio", "Revendedor", "Imprenta / profesional gráfico", "Otro"] },
   { name: "interests", label: "Productos de interés", placeholder: "Ej.: papeles de regalo, sobres comerciales, cartulinas" },
   { name: "message", label: "Mensaje", type: "textarea" },
 ];
@@ -21,12 +19,11 @@ const WHOLESALE: Field[] = [
 const CONTACT: Field[] = [
   { name: "customer_name", label: "Nombre y apellido", required: true, autoComplete: "name", half: true },
   { name: "business_name", label: "Comercio (opcional)", autoComplete: "organization", half: true },
-  { name: "phone", label: "Teléfono", type: "tel", autoComplete: "tel", half: true },
-  { name: "email", label: "Email", type: "email", autoComplete: "email", half: true },
+  { name: "phone", label: "Teléfono", type: "tel", required: true, autoComplete: "tel", half: true },
   { name: "message", label: "Mensaje", type: "textarea", required: true },
 ];
 
-function validate(fields: Field[], v: Record<string, string>, kind: "mayorista" | "contacto") {
+function validate(fields: Field[], v: Record<string, string>) {
   const e: Record<string, string> = {};
   for (const f of fields) {
     const val = (v[f.name] ?? "").trim();
@@ -34,7 +31,6 @@ function validate(fields: Field[], v: Record<string, string>, kind: "mayorista" 
     else if (f.type === "email" && val && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) e[f.name] = "Ingresá un email válido.";
     else if (f.type === "tel" && val && val.replace(/\D/g, "").length < 8) e[f.name] = "Ingresá un teléfono válido.";
   }
-  if (kind === "contacto" && !v.phone?.trim() && !v.email?.trim()) e.email = "Dejanos un teléfono o un email para responderte.";
   return e;
 }
 
@@ -58,7 +54,7 @@ export function InquiryForm({ kind, whatsapp }: { kind: "mayorista" | "contacto"
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const errs = validate(fields, values, kind);
+    const errs = validate(fields, values);
     setErrors(errs);
     if (Object.values(errs).some(Boolean)) {
       const first = fields.find((f) => errs[f.name]);
