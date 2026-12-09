@@ -6,7 +6,9 @@ import { ToastProvider } from "@/components/ui/Toaster";
 import { getCategories, getFamilies, getSettings } from "@/lib/data";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
+  const [settings, allCategories] = await Promise.all([getSettings(), getCategories()]);
+  // Las imágenes de opciones son pesadas de serializar: el menú y el footer no las necesitan.
+  const categories = allCategories.map((c) => ({ ...c, options_image: null, options_images: undefined }));
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",

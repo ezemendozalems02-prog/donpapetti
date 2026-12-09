@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, MessageCircle, ImageIcon, Maximize2 } from "lucide-react";
+import { ArrowRight, MessageCircle, ImageIcon } from "lucide-react";
+import { OptionsGallery } from "@/components/catalog/OptionsGallery";
 import { getCategories, getCategory, getFamilies, getProductsByCategory, getSettings } from "@/lib/data";
 import { familyFromRoute, FAMILY_ROUTES } from "@/lib/catalog/families";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -64,17 +65,8 @@ export default async function CategoryPage({ params }: PageProps<"/catalogo/[slu
 
       <section className="bg-white py-12 md:py-16">
         <div className="container-dp">
-          {cat.options_image ? (
-            <figure>
-              <a href={cat.options_image} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden border border-linea bg-crema-200/40">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cat.options_image} alt={`Todas las opciones de ${cat.name}`} className="mx-auto h-auto w-full" />
-                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 text-[0.7rem] font-bold tracking-[0.12em] text-bordo uppercase opacity-0 shadow transition-opacity group-hover:opacity-100">
-                  <Maximize2 size={13} /> Ver en grande
-                </span>
-              </a>
-              <figcaption className="mt-3 text-center text-xs text-tinta-soft">Tocá la imagen para verla en tamaño completo. Los colores pueden variar levemente según la pantalla.</figcaption>
-            </figure>
+          {cat.options_images?.length ? (
+            <OptionsGallery images={cat.options_images} alt={`Opciones de ${cat.name}`} />
           ) : swatches.length >= 8 ? (
             <div>
               <div className="flex items-baseline justify-between gap-4">

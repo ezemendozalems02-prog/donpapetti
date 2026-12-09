@@ -1,14 +1,10 @@
-Imagenes de opciones de cada categoria.
+Imagenes de opciones de cada categoria (las que se ven al entrar a la categoria, con zoom).
 
-Guarda aca la imagen de cada categoria con el nombre de la categoria (slug) y extension .jpg, .png o .webp. Ejemplos:
-  papel-afiche.jpg
-  cartulina-lisa.jpg
-  sobres-blancos.png
-  preimpresos.jpg   (Papeles texturizados)
+Nombre del archivo = nombre de la categoria (slug) + extension (.webp, .jpg, .png).
+Si la categoria tiene varias imagenes: slug-1.webp, slug-2.webp, slug-3.webp... (se muestran en ese orden).
 
-Slugs: papel-regalo-navidad, papel-regalo, preimpresos, kraft, resmitas-notas,
-papel-afiche, cartulina-lisa, cartulina-bifaz, papel-forrar, sobres-bolsa,
-sobres-bolsa-estampados, sobres-multicolor, sobres-nat, sobres-blancos,
-metalizados, etiquetas
+Slugs: papel-regalo-navidad, papel-regalo, preimpresos (papeles texturizados), kraft,
+resmitas-notas, papel-afiche, cartulina-lisa, cartulina-bifaz, papel-forrar, sobres-bolsa,
+sobres-bolsa-estampados, sobres-multicolor, sobres-nat, sobres-blancos, metalizados, etiquetas
 
-Al entrar a la categoria, el sitio muestra esa imagen automaticamente.
+Consejo: usar .webp de unos 2400 px de ancho (pesan ~200-500 KB en vez de 5-10 MB).

@@ -79,7 +79,10 @@ export function rowToProduct(r: Row, categorySlug: string): Product {
 
 export const getFamilies = (): Family[] => FAMILIES;
 
-/** Busca public/images/opciones/<slug>.(jpg|jpeg|png|webp|avif) para cada categoría. */
+/**
+ * Busca en public/images/opciones las imágenes de cada categoría:
+ * <slug>.webp (una sola) o <slug>-1.webp, <slug>-2.webp... (varias, en ese orden).
+ */
 function withOptionsImages(cats: Category[]): Category[] {
   const dir = path.join(process.cwd(), "public", "images", "opciones");
   let files: string[] = [];
@@ -89,9 +92,16 @@ function withOptionsImages(cats: Category[]): Category[] {
     return cats;
   }
   return cats.map((c) => {
-    if (c.options_image) return c;
-    const file = files.find((f) => /.(jpe?g|png|webp|avif)$/i.test(f) && f.replace(/.[^.]+$/, "").toLowerCase() === c.slug);
-    return file ? { ...c, options_image: `/images/opciones/${file}` } : c;
+    const found = files
+      .map((f) => {
+        const m = f.match(/^(.+?)(?:-(\d+))?\.(?:jpe?g|png|webp|avif)$/i);
+        return m && m[1].toLowerCase() === c.slug ? { f, n: Number(m[2] ?? 0) } : null;
+      })
+      .filter((x): x is { f: string; n: number } => x !== null)
+      .sort((a, b) => a.n - b.n)
+      .map((x) => `/images/opciones/${x.f}`);
+    const images = found.length ? found : c.options_image ? [c.options_image] : [];
+    return images.length ? { ...c, options_image: images[0], options_images: images } : c;
   });
 }
 
