@@ -6,7 +6,7 @@ import type { SiteSettings } from "./types";
  * Nunca publicar datos de contacto ficticios.
  */
 export const DEFAULT_SETTINGS: SiteSettings = {
-  whatsapp: "",
+  whatsapp: "5491152293006",
   email: "",
   phone: "",
   address: "",
