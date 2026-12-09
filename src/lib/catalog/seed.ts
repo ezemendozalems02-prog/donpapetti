@@ -1,5 +1,5 @@
 /**
- * Inventario inicial de Don Papetti, tomado del relevamiento técnico.
+ * Inventario inicial de Don Armando, tomado del relevamiento técnico.
  * Se usa como fuente de datos cuando Supabase no está configurado y
  * como origen del script de carga (`npm run db:seed`).
  *
@@ -370,7 +370,7 @@ XMAS.forEach((name, i) => {
     code,
     slug: `papel-regalo-${slugify(name)}-${code.toLowerCase()}`,
     short: `Diseño navideño “${name}”, de estilo ${mood}. Pliego 100 x 70 cm en paquete x25.`,
-    description: `“${name}” es uno de los 24 diseños de la colección navideña de Don Papetti: un papel de estilo ${mood} para envolver los regalos de la temporada. Se presenta en pliegos de 100 x 70 cm y en paquetes de 25 unidades, y puede elegirse en papel obra de 70 g, liviano y práctico para el mostrador, o en papel ilustración de 90 g, de mayor cuerpo y terminación.`,
+    description: `“${name}” es uno de los 24 diseños de la colección navideña de Don Armando: un papel de estilo ${mood} para envolver los regalos de la temporada. Se presenta en pliegos de 100 x 70 cm y en paquetes de 25 unidades, y puede elegirse en papel obra de 70 g, liviano y práctico para el mostrador, o en papel ilustración de 90 g, de mayor cuerpo y terminación.`,
     highlights: [
       "Diseño exclusivo de la colección navideña",
       "Pliego de 100 x 70 cm",

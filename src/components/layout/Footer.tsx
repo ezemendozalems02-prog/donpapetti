@@ -30,7 +30,6 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
               ["/como-comprar", "Cómo comprar"],
               ["/preguntas-frecuentes", "Preguntas frecuentes"],
               ["/contacto", "Contacto"],
-              ["/carrito", "Carrito de consultas"],
             ].map(([href, label]) => (
               <li key={href}>
                 <Link href={href} className="link-underline hover:text-crema">{label}</Link>
@@ -54,7 +53,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           <p className="eyebrow !text-rosa">Contacto</p>
           <ul className="mt-5 space-y-3.5 text-sm">
             <li>
-              <a href={waLink(s.whatsapp, "Hola Don Papetti, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-crema">
+              <a href={waLink(s.whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-crema">
                 <MessageCircle size={16} className="mt-0.5 shrink-0 text-rosa" /> WhatsApp{s.whatsapp ? ` +${s.whatsapp}` : ""}
               </a>
             </li>
@@ -76,7 +75,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
       </div>
       <div className="relative border-t border-crema/10">
         <div className="container-dp flex flex-col gap-3 py-6 text-xs text-crema/60 md:flex-row md:items-center md:justify-between">
-          <p>© {year} Don Papetti. Todos los derechos reservados.</p>
+          <p>© {year} Don Armando. Todos los derechos reservados.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/terminos-y-condiciones" className="link-underline hover:text-crema">Términos y condiciones</Link></li>
             <li><Link href="/politicas-comerciales" className="link-underline hover:text-crema">Políticas comerciales</Link></li>

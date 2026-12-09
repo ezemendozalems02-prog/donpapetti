@@ -18,17 +18,17 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   logo_url: "",
   hero_image: "",
   about_image: "",
-  topbar_message: "Papelería, regalería y soluciones para cada detalle.",
+  topbar_message: "Papeles mayoristas · Cartulinas, afiches, sobres y más.",
   hero_title: "El arte de cada detalle.",
   hero_subtitle:
-    "Descubrí un universo de papelería, regalería y productos especiales para crear, presentar y sorprender.",
+    "Cartulinas, papel afiche, papeles de regalo, texturizados, sobres y más, con venta mayorista para comercios y distribuidores.",
   company_intro:
-    "En Don Papetti creemos que los detalles hacen la diferencia. Por eso reunimos una amplia variedad de productos de papelería, regalería y soluciones gráficas para acompañar a comercios, profesionales y distribuidores.",
+    "En Don Armando creemos que los detalles hacen la diferencia. Por eso reunimos una amplia variedad de productos de papelería, regalería y soluciones gráficas para acompañar a comercios, profesionales y distribuidores.",
   footer_text:
-    "Papelería, regalería, papeles especiales y sobres para comercios, profesionales y distribuidores.",
-  seo_title: "Don Papetti — Papelería y regalería mayorista",
+    "Papelería, regalería, papeles texturizados y sobres para comercios, profesionales y distribuidores.",
+  seo_title: "Don Armando — Papeles mayoristas",
   seo_description:
-    "Papeles de regalo, sobres, cartulinas, papel afiche, papeles especiales, metalizados y etiquetas. Catálogo mayorista con pedidos por WhatsApp.",
+    "Papeles de regalo, sobres, cartulinas, papel afiche, papeles texturizados, metalizados y etiquetas. Catálogo mayorista con pedidos por WhatsApp.",
   site_url: "",
 };
 

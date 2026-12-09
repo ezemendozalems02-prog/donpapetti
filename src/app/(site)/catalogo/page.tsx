@@ -1,62 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { getCatalogIndex, getCategories, getFamilies } from "@/lib/data";
+import { ArrowRight } from "lucide-react";
+import { getCategories, getFamilies } from "@/lib/data";
 import { PageHero } from "@/components/ui/PageHero";
-import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
-import { CatalogSkeleton } from "@/components/catalog/CatalogSkeleton";
+import { CategoryTile } from "@/components/catalog/CategoryTile";
+import { Reveal } from "@/components/ui/Reveal";
 import { FAMILY_ROUTES } from "@/lib/catalog/families";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Catálogo de papelería y regalería",
+  title: "Catálogo de papeles mayoristas",
   description:
-    "Catálogo completo de Don Papetti: papeles de regalo, sobres, cartulinas, papel afiche, preimpresos, kraft, metalizados y etiquetas. Filtrá por formato, gramaje, color y presentación.",
+    "Catálogo de Don Armando: papeles de regalo, sobres, cartulinas, papel afiche, papeles texturizados, kraft, metalizados y etiquetas. Elegí una categoría y mirá todas sus opciones.",
   alternates: { canonical: "/catalogo" },
 };
 
 export default async function CatalogPage() {
-  const [index, categories] = await Promise.all([getCatalogIndex(), getCategories()]);
-  const families = getFamilies();
-  const counts = new Map<string, number>();
-  index.forEach((p) => counts.set(p.category_slug, (counts.get(p.category_slug) ?? 0) + 1));
+  const categories = await getCategories();
+  const families = getFamilies()
+    .map((f) => ({ ...f, cats: categories.filter((c) => c.family === f.slug) }))
+    .filter((f) => f.cats.length);
 
   return (
     <>
       <PageHero
-        eyebrow={`${categories.length} categorías · ${index.length} productos`}
+        eyebrow={`${categories.length} categorías`}
         title="Nuestro catálogo"
-        text="Descubrí todas nuestras líneas de papelería, regalería y productos especiales."
+        text="Elegí una categoría para ver todas sus opciones: modelos, colores y presentaciones."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Catálogo" }]}
-      >
-        <div className="mt-10 grid gap-x-10 gap-y-6 border-t border-linea pt-8 sm:grid-cols-2 lg:grid-cols-5">
-          {families.map((f) => (
-            <div key={f.slug}>
-              <Link href={`/catalogo/${FAMILY_ROUTES[f.slug]}`} className="eyebrow link-underline">{f.name}</Link>
-              <ul className="mt-3 space-y-1.5">
-                {categories
-                  .filter((c) => c.family === f.slug)
-                  .map((c) => (
-                    <li key={c.slug}>
-                      <Link href={`/catalogo/${c.slug}`} className="group flex items-baseline justify-between gap-2 text-sm text-tinta hover:text-bordo">
-                        <span className="link-underline">{c.name}</span>
-                        <span className="text-xs text-tinta-soft">{counts.get(c.slug) ?? 0}</span>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
+      />
+      {families.map((f, i) => (
+        <section key={f.slug} className={i % 2 ? "bg-crema-200/50 py-14 md:py-20" : "bg-white py-14 md:py-20"}>
+          <div className="container-dp">
+            <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="eyebrow">{f.cats.length} {f.cats.length === 1 ? "categoría" : "categorías"}</p>
+                <h2 className="mt-3 text-3xl text-bordo md:text-4xl">{f.name}</h2>
+                <p className="mt-2 text-tinta-soft">{f.description}</p>
+              </div>
+              {f.cats.length > 1 && (
+                <Link href={`/catalogo/${FAMILY_ROUTES[f.slug]}`} className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-bordo uppercase link-underline">
+                  Ver {f.name.toLowerCase()} <ArrowRight size={14} />
+                </Link>
+              )}
+            </Reveal>
+            <div className="mt-8 grid gap-px bg-linea sm:grid-cols-2 lg:grid-cols-4">
+              {f.cats.map((c, j) => (
+                <Reveal key={c.slug} delay={(j % 4) * 0.06} className="bg-white">
+                  <CategoryTile c={c} />
+                </Reveal>
+              ))}
             </div>
-          ))}
-        </div>
-      </PageHero>
-      <section className="bg-crema-200/50 py-12 md:py-16">
-        <div className="container-dp">
-          <Suspense fallback={<CatalogSkeleton />}>
-            <CatalogBrowser products={index} />
-          </Suspense>
-        </div>
-      </section>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

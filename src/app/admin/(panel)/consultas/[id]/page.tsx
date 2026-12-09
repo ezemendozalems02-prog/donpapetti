@@ -25,7 +25,7 @@ export default async function InquiryDetail({ params }: PageProps<"/admin/consul
                 {fields.map(([k, v]) => <div key={k}><dt className="text-xs text-tinta-soft">{k}</dt><dd className="text-sm font-semibold">{v}</dd></div>)}
               </dl>
             ) : <p className="text-sm text-tinta-soft">El cliente no dejó datos (pedido enviado por WhatsApp).</p>}
-            {i.phone && <a href={waLink(i.phone, `Hola ${i.customer_name ?? ""}, te escribimos de Don Papetti por tu consulta.`)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm mt-5">Responder por WhatsApp</a>}
+            {i.phone && <a href={waLink(i.phone, `Hola ${i.customer_name ?? ""}, te escribimos de Don Armando por tu consulta.`)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm mt-5">Responder por WhatsApp</a>}
           </Panel>
           {items.length > 0 && (
             <Panel title={`Productos solicitados (${items.length})`}>

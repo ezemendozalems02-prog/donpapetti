@@ -1,5 +1,5 @@
 -- ============================================================
--- Don Papetti — esquema de base de datos (Supabase / Postgres)
+-- Don Armando — esquema de base de datos (Supabase / Postgres)
 -- Ejecutar en el SQL Editor de Supabase o con `supabase db push`.
 -- ============================================================
 
@@ -32,6 +32,7 @@ create table if not exists public.categories (
   tagline text not null default '',
   description text not null default '',
   image text,
+  options_image text,
   art text not null default 'sheet',
   accent text not null default '#642C42',
   position int not null default 0,

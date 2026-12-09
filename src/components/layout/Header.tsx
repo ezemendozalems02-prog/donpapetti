@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Menu, Search, ShoppingBag, X, ArrowRight, MessageCircle } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
-import { SearchBox } from "./SearchBox";
-import { useCart } from "../cart/CartProvider";
 import type { Category, Family } from "@/lib/types";
 import { waLink } from "@/lib/whatsapp";
 import { FAMILY_ROUTES } from "@/lib/catalog/families";
@@ -34,9 +32,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [search, setSearch] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { count, bump, ready } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -51,7 +47,6 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
     setLastPath(pathname);
     setMega(false);
     setMobile(false);
-    setSearch(false);
   }
 
   useEffect(() => {
@@ -65,7 +60,6 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMega(false);
-        setSearch(false);
         setMobile(false);
       }
     };
@@ -98,7 +92,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
 
       <header className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? "border-linea bg-white/95 shadow-[0_10px_30px_-24px_rgba(69,65,63,0.5)] backdrop-blur-md" : "border-transparent bg-crema"}`}>
         <div className="container-dp flex h-[4.5rem] items-center gap-6 md:h-20">
-          <Link href="/" aria-label="Don Papetti — Inicio" className="shrink-0">
+          <Link href="/" aria-label="Don Armando — Inicio" className="shrink-0">
             <Logo logoUrl={logoUrl} />
           </Link>
 
@@ -129,17 +123,9 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
           </nav>
 
           <div className="ml-auto flex items-center gap-1 lg:ml-4">
-            <button type="button" onClick={() => setSearch((s) => !s)} aria-label="Buscar productos" aria-expanded={search} className="grid size-11 place-items-center text-tinta transition-colors hover:text-bordo">
-              <Search size={20} strokeWidth={1.6} />
-            </button>
-            <Link href="/carrito" aria-label={`Carrito de consultas, ${count} productos`} className="relative grid size-11 place-items-center text-tinta transition-colors hover:text-bordo">
-              <ShoppingBag size={20} strokeWidth={1.6} />
-              {ready && count > 0 && (
-                <span key={bump} className="animate-bump absolute right-0.5 top-1 grid min-w-5 place-items-center rounded-full bg-bordo px-1 text-[0.62rem] font-bold leading-5 text-crema">
-                  {count > 99 ? "99+" : count}
-                </span>
-              )}
-            </Link>
+            <a href={waLink(whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm hidden sm:inline-flex">
+              <MessageCircle size={15} /> Consultar
+            </a>
             <button type="button" onClick={() => setMobile(true)} aria-label="Abrir menú" className="grid size-11 place-items-center text-tinta lg:hidden">
               <Menu size={22} strokeWidth={1.6} />
             </button>
@@ -190,22 +176,6 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
           )}
         </AnimatePresence>
 
-        {/* Buscador */}
-        <AnimatePresence>
-          {search && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full overflow-hidden border-t border-linea bg-white shadow-[0_30px_60px_-30px_rgba(69,65,63,0.35)]"
-            >
-              <div className="container-dp py-6">
-                <SearchBox autoFocus onNavigate={() => setSearch(false)} />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Menú móvil */}
@@ -229,10 +199,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                   <X size={22} strokeWidth={1.6} />
                 </button>
               </div>
-              <div className="px-5 py-5">
-                <SearchBox compact onNavigate={() => setMobile(false)} />
-              </div>
-              <nav aria-label="Menú móvil" className="flex-1 px-5">
+              <nav aria-label="Menú móvil" className="flex-1 px-5 pt-5">
                 <ul className="divide-y divide-linea border-y border-linea">
                   {NAV.map((n) => (
                     <li key={n.href}>
@@ -249,10 +216,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                 </ul>
               </nav>
               <div className="grid gap-3 p-5">
-                <Link href="/carrito" className="btn btn-primary w-full">
-                  <ShoppingBag size={16} /> Carrito de consultas {ready && count > 0 ? `(${count})` : ""}
-                </Link>
-                <a href={waLink(whatsapp, "Hola Don Papetti, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
+                <a href={waLink(whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
                   <MessageCircle size={16} /> Escribinos por WhatsApp
                 </a>
               </div>

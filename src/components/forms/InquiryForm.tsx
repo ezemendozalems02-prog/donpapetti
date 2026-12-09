@@ -51,7 +51,7 @@ export function InquiryForm({ kind, whatsapp }: { kind: "mayorista" | "contacto"
   };
 
   const waText = () => {
-    const title = kind === "mayorista" ? "Hola Don Papetti, quisiera hacer una consulta mayorista." : "Hola Don Papetti, quisiera hacer una consulta.";
+    const title = kind === "mayorista" ? "Hola Don Armando, quisiera hacer una consulta mayorista." : "Hola Don Armando, quisiera hacer una consulta.";
     const lines = fields.filter((f) => values[f.name]?.trim()).map((f) => `${f.label.replace(" (opcional)", "")}: ${values[f.name].trim()}`);
     return [title, "", ...lines].join("\n");
   };

@@ -6,13 +6,12 @@ import { getCategories, getSettings } from "@/lib/data";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductArt } from "@/components/product/ProductArt";
-import { HeroArt } from "@/components/home/HeroArt";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Nuestra empresa",
-  description: "Don Papetti acerca soluciones de papelería, regalería y productos especiales a comercios, profesionales y distribuidores.",
+  description: "Don Armando acerca soluciones de papelería, regalería y productos especiales a comercios, profesionales y distribuidores.",
   alternates: { canonical: "/nosotros" },
 };
 
@@ -24,7 +23,7 @@ export default async function AboutPage() {
         tone="bordo"
         eyebrow="Nuestra empresa"
         title={<>Más que productos, <em className="italic text-rosa">creamos posibilidades.</em></>}
-        text="En Don Papetti trabajamos para acercar soluciones de papelería, regalería y productos especiales a comercios y profesionales que valoran la calidad, la variedad y los detalles."
+        text="En Don Armando trabajamos para acercar soluciones de papelería, regalería y productos especiales a comercios y profesionales que valoran la calidad, la variedad y los detalles."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]}
       />
 
@@ -34,18 +33,37 @@ export default async function AboutPage() {
           <Reveal className="relative">
             <div className="absolute -inset-4 -rotate-2 bg-rosa-100" aria-hidden />
             <div className="relative aspect-[4/5] overflow-hidden bg-crema-200">
-              {settings.about_image ? <Image src={settings.about_image} alt="Don Papetti" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" /> : <HeroArt />}
+              <Image src={settings.about_image || "/images/resmas-cartulina.jpg"} alt="Resmas de cartulinas de colores" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="eyebrow">Quiénes somos</p>
             <h2 className="mt-4 text-4xl leading-tight text-bordo md:text-5xl">Una comercializadora dedicada al universo del papel.</h2>
             <div className="prose-dp mt-6 text-[1.05rem] text-tinta-soft">
-              <p>Don Papetti reúne en un mismo catálogo papeles de regalo, sobres, cartulinas, papel afiche, papeles especiales, metalizados y etiquetas. Nuestro trabajo es acercar esa variedad a quienes la necesitan para vender, presentar y crear.</p>
+              <p>Don Armando reúne en un mismo catálogo papeles de regalo, sobres, cartulinas, papel afiche, papeles texturizados, metalizados y etiquetas. Nuestro trabajo es acercar esa variedad a quienes la necesitan para vender, presentar y crear.</p>
               <p>Comercializamos y distribuimos productos para librerías, papelerías, regalerías, distribuidores y profesionales gráficos, con una atención cercana y un proceso de pedido simple.</p>
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* Galería */}
+      <section className="bg-white pb-20 md:pb-28">
+        <div className="container-dp grid gap-3 sm:grid-cols-3 md:gap-4">
+          {[
+            { src: "/images/cartulinas-colores.jpg", alt: "Cartulinas de colores", t: "Cartulinas" },
+            { src: "/images/hojas-de-colores.jpg", alt: "Papel afiche de colores", t: "Afiches" },
+            { src: "/images/papel-crepe.jpg", alt: "Papeles de colores", t: "Papeles" },
+          ].map((p, i) => (
+            <Reveal key={p.src} delay={i * 0.08} className="group relative aspect-[4/3] overflow-hidden bg-crema-200">
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+              <span className="absolute bottom-0 left-0 bg-white/90 px-4 py-2 font-serif text-lg text-bordo">{p.t}</span>
+            </Reveal>
+          ))}
+        </div>
+        <p className="container-dp mt-4 text-[0.68rem] text-tinta-soft/70">
+          Fotos: “Colorful Construction Paper” (Image Catalog, CC0), “colored paper” (Dean Hochman, CC BY 2.0), “118/365: Cardstock” (Genevieve719, CC BY 2.0) y “crepe paper” (frankieleon, CC BY 2.0), vía Flickr.
+        </p>
       </section>
 
       {/* Nuestra propuesta */}

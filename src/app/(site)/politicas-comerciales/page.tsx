@@ -9,7 +9,7 @@ export default function Page() {
       <p>Estas políticas describen cómo funcionan las consultas y pedidos realizados a través de este sitio. Las condiciones particulares de cada operación (precios, cantidades mínimas, formas de pago, plazos y entrega) se informan y acuerdan al responder cada consulta.</p>
       <h2>Consultas y pedidos</h2>
       <ul>
-        <li>El carrito de este sitio funciona como un carrito de consultas: enviar un pedido no constituye una compra ni una reserva de mercadería.</li>
+        <li>Enviar una consulta o un pedido por WhatsApp no constituye una compra ni una reserva de mercadería.</li>
         <li>Cada pedido es revisado por nuestro equipo, que responde con la información de precios, disponibilidad y condiciones vigentes.</li>
         <li>La operación se considera confirmada únicamente cuando ambas partes acuerdan sus condiciones.</li>
       </ul>

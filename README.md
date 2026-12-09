@@ -1,6 +1,6 @@
-# donpapetti
+# Don Armando
 
-Sitio web corporativo y catálogo mayorista de **Don Papetti** — papelería, regalería, papeles especiales, sobres, cartulinas y etiquetas. *"El arte de cada detalle."*
+Sitio web corporativo y catálogo mayorista de **Don Armando** — papelería, regalería, papeles texturizados, sobres, cartulinas y etiquetas. *"El arte de cada detalle."*
 
 ## Qué incluye
 
@@ -43,7 +43,7 @@ Sin variables de entorno, el sitio funciona con el catálogo inicial (`src/lib/c
 
 Importá el repositorio en Vercel y cargá las mismas variables de entorno. Los cambios del panel se ven en el sitio al instante (revalidación on-demand) y, si no, cada 5 minutos como máximo.
 
-## Pendiente de Don Papetti
+## Pendiente de Don Armando
 
 - **Datos de contacto** (WhatsApp, teléfono, email, dirección, horarios, redes): quedan vacíos a propósito y se cargan desde el panel. No se publicó información ficticia.
 - **Fotografías**: hasta que se suba la foto real de cada producto se muestra una ilustración vectorial identificada como *imagen ilustrativa*. El hero y la página institucional aceptan fotos de campaña desde Configuración.

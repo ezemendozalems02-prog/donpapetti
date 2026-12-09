@@ -12,7 +12,7 @@ export function Preloader() {
     <div className="dp-preloader paper-texture" aria-hidden="true">
       <div className="flex flex-col items-center">
         <div className="dp-pre-logo flex flex-col items-center text-bordo">
-          <span className="font-serif text-4xl font-semibold tracking-[0.16em] md:text-5xl">DON PAPETTI</span>
+          <span className="font-serif text-4xl font-semibold tracking-[0.16em] md:text-5xl">DON ARMANDO</span>
         </div>
         <svg viewBox="0 0 120 120" className="mt-8 h-28 w-28" fill="none" strokeLinecap="round" strokeLinejoin="round">
           <g className="dp-box">

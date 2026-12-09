@@ -35,6 +35,10 @@ export function CategoryForm({ category: c }: { category?: Category }) {
           <Panel title="Estado">
             <label className="flex items-center justify-between text-sm">Activa (visible)<input type="checkbox" name="active" defaultChecked={c?.active ?? true} className="size-4 accent-[var(--color-bordo)]" /></label>
           </Panel>
+          <Panel title="Imagen de opciones">
+            <ImageField name="options_image" label="Imagen con todas las opciones de la categoría" defaultValue={c?.options_image} folder={`categorias/${c?.slug ?? "nuevas"}`} />
+            <p className="mt-2 text-xs text-tinta-soft">Se muestra completa cuando el cliente entra en la categoría.</p>
+          </Panel>
           <Panel title="Imagen">
             <ImageField name="image" label="Imagen representativa" defaultValue={c?.image} folder={`categorias/${c?.slug ?? "nuevas"}`} />
             <div className="mt-4 grid grid-cols-2 gap-3">

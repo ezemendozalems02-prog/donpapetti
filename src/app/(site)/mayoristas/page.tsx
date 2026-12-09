@@ -39,7 +39,7 @@ export default async function WholesalePage() {
           </Reveal>
           <div className="mt-12 grid gap-px bg-linea sm:grid-cols-2 lg:grid-cols-5">
             {[
-              { icon: BookOpen, t: "Acceso al catálogo", d: "Todas las líneas con fichas técnicas, variantes y presentaciones.", href: "/catalogo" },
+              { icon: BookOpen, t: "Acceso al catálogo", d: "Todas las categorías con sus modelos, colores y presentaciones.", href: "/catalogo" },
               { icon: Boxes, t: "Consultas por volumen", d: "Contanos qué cantidades necesitás y armamos una propuesta." },
               { icon: Headphones, t: "Atención comercial", d: "Un contacto directo para resolver tus dudas." },
               { icon: FileText, t: "Solicitud de cotización", d: "Completá el formulario y te respondemos.", href: "#cotizacion" },
@@ -50,7 +50,7 @@ export default async function WholesalePage() {
                 <h3 className="mt-5 font-serif text-xl text-tinta">{f.t}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-tinta-soft">{f.d}</p>
                 {f.href && <Link href={f.href} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-bordo uppercase link-underline w-fit">Ir <ArrowRight size={13} /></Link>}
-                {f.wa && <a href={waLink(settings.whatsapp, "Hola Don Papetti, quisiera hacer una consulta mayorista.")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-bordo uppercase link-underline">Escribir <ArrowRight size={13} /></a>}
+                {f.wa && <a href={waLink(settings.whatsapp, "Hola Don Armando, quisiera hacer una consulta mayorista.")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-bordo uppercase link-underline">Escribir <ArrowRight size={13} /></a>}
               </Reveal>
             ))}
           </div>
@@ -64,7 +64,7 @@ export default async function WholesalePage() {
             <h2 className="mt-3 text-4xl leading-tight text-bordo md:text-5xl">Solicitá tu cotización</h2>
             <p className="mt-5 text-tinta-soft">Completá tus datos y contanos qué productos te interesan. Nuestro equipo comercial se va a comunicar con vos para confirmar precios, disponibilidad y condiciones.</p>
             <div className="mt-8 border-l-2 border-bordo pl-5 text-sm text-tinta-soft">
-              ¿Preferís armar el pedido producto por producto? Usá el <Link href="/carrito" className="font-semibold text-bordo underline">carrito de consultas</Link> y envialo por WhatsApp.
+              ¿Ya sabés qué necesitás? Mirá las opciones de cada categoría en el <Link href="/catalogo" className="font-semibold text-bordo underline">catálogo</Link> y escribinos por WhatsApp.
             </div>
           </Reveal>
           <Reveal delay={0.1} className="bg-white p-6 shadow-[var(--shadow-paper)] md:p-10">

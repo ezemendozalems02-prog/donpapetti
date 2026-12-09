@@ -42,6 +42,8 @@ export type Category = {
   tagline: string;
   description: string;
   image?: string | null;
+  /** Imagen con todas las opciones de la categoría (se muestra al entrar en ella). */
+  options_image?: string | null;
   art: ArtKind;
   accent: string;
   position: number;

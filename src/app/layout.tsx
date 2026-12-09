@@ -23,14 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = s.site_url || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   return {
     metadataBase: new URL(base),
-    title: { default: s.seo_title, template: "%s | Don Papetti" },
+    title: { default: s.seo_title, template: "%s | Don Armando" },
     description: s.seo_description,
-    applicationName: "Don Papetti",
-    keywords: ["papelería mayorista", "papel de regalo", "sobres", "cartulinas", "papel afiche", "papeles especiales", "metalizados", "etiquetas autoadhesivas", "regalería"],
+    applicationName: "Don Armando",
+    keywords: ["papelería mayorista", "papel de regalo", "sobres", "cartulinas", "papel afiche", "papeles texturizados", "metalizados", "etiquetas autoadhesivas", "regalería"],
     openGraph: {
       type: "website",
       locale: "es_AR",
-      siteName: "Don Papetti",
+      siteName: "Don Armando",
       title: s.seo_title,
       description: s.seo_description,
     },

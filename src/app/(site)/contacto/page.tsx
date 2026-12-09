@@ -33,7 +33,7 @@ export default async function ContactPage() {
               <p className="eyebrow !text-rosa">La forma más rápida</p>
               <p className="mt-3 font-serif text-3xl leading-tight">Escribinos por WhatsApp</p>
               <p className="mt-3 text-sm text-crema/80">Consultas, pedidos y cotizaciones en un mensaje.</p>
-              <a href={waLink(s.whatsapp, "Hola Don Papetti, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-7">
+              <a href={waLink(s.whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-7">
                 <MessageCircle size={16} /> {s.whatsapp ? `+${s.whatsapp}` : "Abrir WhatsApp"}
               </a>
             </div>

@@ -137,6 +137,7 @@ export async function saveCategory(_: SaveState, form: FormData): Promise<SaveSt
     tagline: str(form, "tagline"),
     description: str(form, "description"),
     image: str(form, "image") || null,
+    options_image: str(form, "options_image") || null,
     art: str(form, "art") || "sheet",
     accent: str(form, "accent") || "#642C42",
     position: Number(str(form, "position")) || 0,

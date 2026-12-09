@@ -5,10 +5,10 @@ import { waLink } from "@/lib/whatsapp";
 
 export function WhatsAppFloat({ number }: { number: string }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin") || pathname === "/carrito") return null;
+  if (pathname.startsWith("/admin")) return null;
   return (
     <a
-      href={waLink(number, "Hola Don Papetti, quisiera hacer una consulta.")}
+      href={waLink(number, "Hola Don Armando, quisiera hacer una consulta.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp"

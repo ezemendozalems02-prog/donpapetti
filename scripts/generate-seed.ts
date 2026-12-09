@@ -14,7 +14,7 @@ const q = (v: unknown): string => {
   return `'${String(v).replace(/'/g, "''")}'`;
 };
 
-const lines: string[] = ["-- Generado por scripts/generate-seed.ts — inventario inicial Don Papetti", "begin;", ""];
+const lines: string[] = ["-- Generado por scripts/generate-seed.ts — inventario inicial Don Armando", "begin;", ""];
 
 for (const c of SEED_CATEGORIES) {
   lines.push(

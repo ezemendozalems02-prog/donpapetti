@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, SlidersHorizontal, ShoppingBag, MessageCircle, BadgeCheck, Truck } from "lucide-react";
+import { Search, Images, ListChecks, MessageCircle, BadgeCheck, Truck } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Cómo comprar",
-  description: "Explorá el catálogo, elegí productos y variantes, agregalos al carrito y envianos tu pedido por WhatsApp.",
+  description: "Elegí una categoría, mirá todas sus opciones y envianos tu pedido por WhatsApp.",
   alternates: { canonical: "/como-comprar" },
 };
 
 const STEPS = [
-  { icon: Search, t: "Explorá el catálogo", d: "Recorré las 16 categorías o usá el buscador por nombre, código, color o medida." },
-  { icon: SlidersHorizontal, t: "Elegí los productos y sus variantes", d: "En cada ficha seleccioná formato, gramaje, color y presentación." },
-  { icon: ShoppingBag, t: "Agregalos al carrito", d: "Sumá todos los productos que necesites. El carrito se guarda aunque cierres la página." },
-  { icon: MessageCircle, t: "Enviá tu pedido por WhatsApp", d: "Con un clic generamos un mensaje con el detalle completo de tu pedido." },
+  { icon: Search, t: "Explorá el catálogo", d: "Recorré las categorías: papeles de regalo, cartulinas, afiches, sobres, papeles texturizados y más." },
+  { icon: Images, t: "Mirá todas las opciones", d: "Al entrar en cada categoría vas a ver en una sola imagen todos los modelos, colores y presentaciones." },
+  { icon: ListChecks, t: "Anotá lo que necesitás", d: "Tomá nota de los códigos, colores y cantidades que te interesan." },
+  { icon: MessageCircle, t: "Enviá tu pedido por WhatsApp", d: "Escribinos con el detalle de tu pedido desde el botón de WhatsApp de cada categoría." },
   { icon: BadgeCheck, t: "Te confirmamos precios y disponibilidad", d: "Nuestro equipo responde con precios, disponibilidad y condiciones comerciales." },
   { icon: Truck, t: "Coordiná el pago y la entrega", d: "Acordamos juntos la forma de pago y la entrega de tu pedido." },
 ];

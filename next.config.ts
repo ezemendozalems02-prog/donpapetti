@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
       { source: "/nuestra-empresa", destination: "/nosotros", permanent: true },
       { source: "/faq", destination: "/preguntas-frecuentes", permanent: true },
       { source: "/terminos", destination: "/terminos-y-condiciones", permanent: true },
+      { source: "/carrito", destination: "/catalogo", permanent: true },
+      { source: "/producto/:slug", destination: "/catalogo", permanent: true },
     ];
   },
 };

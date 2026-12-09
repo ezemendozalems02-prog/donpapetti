@@ -23,6 +23,7 @@ export function rowToCategory(r: Row): Category {
     tagline: String(r.tagline ?? ""),
     description: String(r.description ?? ""),
     image: (r.image as string) || null,
+    options_image: (r.options_image as string) || null,
     art: (r.art as Category["art"]) ?? "sheet",
     accent: String(r.accent ?? "#642C42"),
     position: Number(r.position ?? 0),
