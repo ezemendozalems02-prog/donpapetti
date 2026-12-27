@@ -93,7 +93,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
       </div>
 
       <header className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? "border-linea bg-white/95 shadow-[0_10px_30px_-24px_rgba(69,65,63,0.5)] backdrop-blur-md" : "border-transparent bg-crema"}`}>
-        <div className="container-dp flex h-[4.5rem] items-center gap-6 md:h-20">
+        <div className="container-dp flex h-[4.5rem] items-center gap-1.5 sm:gap-6 md:h-20">
           <Link href="/" aria-label="Don Armando — Inicio" className="shrink-0">
             <Logo logoUrl={logoUrl} />
           </Link>
@@ -124,11 +124,11 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-1 lg:ml-4">
+          <div className="ml-auto flex items-center sm:gap-1 lg:ml-4">
             <LanguageSwitcher />
             <a href={waLink(whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm hidden sm:inline-flex">
               <MessageCircle size={15} /><T>{" Consultar"}</T></a>
-            <button type="button" onClick={() => setMobile(true)} aria-label="Abrir menú" className="grid size-11 place-items-center text-tinta lg:hidden">
+            <button type="button" onClick={() => setMobile(true)} aria-label="Abrir menú" className="grid size-10 shrink-0 place-items-center text-tinta sm:size-11 lg:hidden">
               <Menu size={22} strokeWidth={1.6} />
             </button>
           </div>

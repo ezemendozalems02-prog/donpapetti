@@ -16,11 +16,11 @@ export function Logo({ logoUrl, light = false, compact = false }: { logoUrl?: st
     return <Image src={logoUrl} alt="Don Armando" width={180} height={56} className="h-10 w-auto object-contain md:h-12" unoptimized priority />;
   }
   return (
-    <span className={`flex items-center gap-2.5 ${light ? "text-crema" : "text-bordo"}`}>
-      <BowMark className={compact ? "h-6 w-9" : "h-7 w-10"} />
+    <span className={`flex items-center gap-2 sm:gap-2.5 ${light ? "text-crema" : "text-bordo"}`}>
+      <BowMark className={compact ? "h-6 w-9" : "h-6 w-8 sm:h-7 sm:w-10"} />
       <span className="flex flex-col leading-none">
-        <span className={`font-serif ${compact ? "text-[1.35rem]" : "text-[1.55rem]"} font-semibold tracking-[0.12em]`}>DON ARMANDO</span>
-        {!compact && <span className={`mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.38em] ${light ? "text-rosa" : "text-ciruela/80"}`}>Papeles mayoristas</span>}
+        <span className={`font-serif ${compact ? "text-[1.35rem]" : "text-[1.1rem] sm:text-[1.55rem]"} whitespace-nowrap font-semibold tracking-[0.08em] sm:tracking-[0.12em]`}>DON ARMANDO</span>
+        {!compact && <span className={`mt-1 whitespace-nowrap text-[0.5rem] font-semibold uppercase tracking-[0.22em] sm:text-[0.55rem] sm:tracking-[0.38em] ${light ? "text-rosa" : "text-ciruela/80"}`}>Papeles mayoristas</span>}
       </span>
     </span>
   );

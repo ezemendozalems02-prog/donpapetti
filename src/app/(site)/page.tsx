@@ -58,10 +58,10 @@ export default async function HomePage() {
               </Link>
               <Link href="/nosotros" className="btn btn-outline"><T>{"Conocé Don Armando"}</T></Link>
             </div>
-            <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-linea pt-6">
-              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Categorías"}</T></dt><dd className="mt-1 font-serif text-3xl text-bordo">{categories.length}</dd></div>
-              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Venta"}</T></dt><dd className="mt-1 font-serif text-3xl text-bordo"><T>{"Mayorista"}</T></dd></div>
-              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Pedidos"}</T></dt><dd className="mt-1 font-serif text-3xl text-bordo">WhatsApp</dd></div>
+            <dl className="mt-14 grid max-w-md grid-cols-3 gap-3 sm:gap-6 border-t border-linea pt-6">
+              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Categorías"}</T></dt><dd className="mt-1 font-serif text-2xl text-bordo sm:text-3xl">{categories.length}</dd></div>
+              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Venta"}</T></dt><dd className="mt-1 font-serif text-2xl text-bordo sm:text-3xl"><T>{"Mayorista"}</T></dd></div>
+              <div><dt className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{"Pedidos"}</T></dt><dd className="mt-1 font-serif text-2xl text-bordo sm:text-3xl">WhatsApp</dd></div>
             </dl>
           </div>
           <div className="relative">
