@@ -328,4 +328,5 @@ export const ZH: Record<string, string> = {
   "{n} categorías": "{n} 个分类",
   "Abrir WhatsApp": "打开 WhatsApp",
   "Ver las {n} categorías": "查看全部 {n} 个分类",
+  "32 colores en 70 x 100 cm, pack x25.": "70 x 100 厘米，32 种颜色，每包 25 张。",
 };

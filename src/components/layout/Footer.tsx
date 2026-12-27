@@ -76,7 +76,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
       </div>
       <div className="relative border-t border-crema/10">
         <div className="container-dp flex flex-col gap-3 py-6 text-xs text-crema/60 md:flex-row md:items-center md:justify-between">
-          <p>© {year}<T>{" Don Armando. Todos los derechos reservados."}</T></p>
+          <p>© {year}{" "}<T>{"Don Armando. Todos los derechos reservados."}</T></p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/terminos-y-condiciones" className="link-underline hover:text-crema"><T>{"Términos y condiciones"}</T></Link></li>
             <li><Link href="/politicas-comerciales" className="link-underline hover:text-crema"><T>{"Políticas comerciales"}</T></Link></li>
