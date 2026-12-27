@@ -1,5 +1,7 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { T } from "@/components/i18n/T";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -82,10 +84,10 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
     <>
       <div className="bg-bordo text-crema">
         <div className="container-dp flex h-9 items-center justify-center gap-6 text-[0.68rem] font-medium tracking-[0.16em] uppercase md:justify-between">
-          <p className="truncate">{topbar}</p>
+          <p className="truncate"><T>{topbar}</T></p>
           <div className="hidden items-center gap-6 md:flex">
-            <Link href="/mayoristas" className="link-underline">Ventas mayoristas</Link>
-            <Link href="/como-comprar" className="link-underline">Cómo comprar</Link>
+            <Link href="/mayoristas" className="link-underline"><T>{"Ventas mayoristas"}</T></Link>
+            <Link href="/como-comprar" className="link-underline"><T>{"Cómo comprar"}</T></Link>
           </div>
         </div>
       </div>
@@ -103,7 +105,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                   <li key={n.href} onMouseEnter={openMega} onMouseLeave={scheduleClose} className="relative">
                     <div className="flex items-center">
                       <Link href={n.href} className={`px-3 py-2 text-[0.78rem] font-semibold tracking-[0.1em] uppercase transition-colors hover:text-bordo ${isActive(n.href) ? "text-bordo" : "text-tinta"}`}>
-                        {n.label}
+                        <T>{n.label}</T>
                       </Link>
                       <button type="button" aria-expanded={mega} aria-controls="mega-menu" aria-label="Abrir menú de catálogo" onClick={() => setMega((m) => !m)} className="-ml-2 p-1 text-tinta hover:text-bordo">
                         <ChevronDown size={14} className={`transition-transform duration-300 ${mega ? "rotate-180" : ""}`} />
@@ -113,7 +115,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                 ) : (
                   <li key={n.href}>
                     <Link href={n.href} className={`relative px-3 py-2 text-[0.78rem] font-semibold tracking-[0.1em] uppercase transition-colors hover:text-bordo ${isActive(n.href) ? "text-bordo" : "text-tinta"}`}>
-                      {n.label}
+                      <T>{n.label}</T>
                       {isActive(n.href) && <span className="absolute inset-x-3 -bottom-0.5 h-px bg-bordo" />}
                     </Link>
                   </li>
@@ -123,9 +125,9 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
           </nav>
 
           <div className="ml-auto flex items-center gap-1 lg:ml-4">
+            <LanguageSwitcher />
             <a href={waLink(whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm hidden sm:inline-flex">
-              <MessageCircle size={15} /> Consultar
-            </a>
+              <MessageCircle size={15} /><T>{" Consultar"}</T></a>
             <button type="button" onClick={() => setMobile(true)} aria-label="Abrir menú" className="grid size-11 place-items-center text-tinta lg:hidden">
               <Menu size={22} strokeWidth={1.6} />
             </button>
@@ -149,14 +151,14 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                 {byFamily.map((f) => (
                   <div key={f.slug}>
                     <Link href={`/catalogo/${FAMILY_ROUTES[f.slug]}`} className="eyebrow link-underline">
-                      {f.name}
+                      <T>{f.name}</T>
                     </Link>
                     <ul className="mt-4 space-y-2.5">
                       {f.cats.map((c) => (
                         <li key={c.slug}>
                           <Link href={`/catalogo/${c.slug}`} className="group flex items-baseline gap-2 font-serif text-[1.15rem] leading-tight text-tinta transition-colors hover:text-bordo">
                             <span className="text-[0.62rem] font-sans font-semibold text-tinta-soft/60">{String(c.number).padStart(2, "0")}</span>
-                            <span className="link-underline">{c.name}</span>
+                            <span className="link-underline"><T>{c.name}</T></span>
                           </Link>
                         </li>
                       ))}
@@ -165,10 +167,9 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                 ))}
                 <div className="relative overflow-hidden bg-bordo p-6 text-crema">
                   <div className="dots-pattern absolute inset-0 text-crema/10" aria-hidden />
-                  <p className="eyebrow relative !text-rosa">Catálogo completo</p>
-                  <p className="relative mt-3 font-serif text-2xl leading-tight">Todas las líneas, en un solo lugar.</p>
-                  <Link href="/catalogo" className="relative mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase link-underline">
-                    Ver todo <ArrowRight size={14} />
+                  <p className="eyebrow relative !text-rosa"><T>{"Catálogo completo"}</T></p>
+                  <p className="relative mt-3 font-serif text-2xl leading-tight"><T>{"Todas las líneas, en un solo lugar."}</T></p>
+                  <Link href="/catalogo" className="relative mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase link-underline"><T>{"Ver todo "}</T><ArrowRight size={14} />
                   </Link>
                 </div>
               </div>
@@ -207,7 +208,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
                         <MobileCatalog byFamily={byFamily} />
                       ) : (
                         <Link href={n.href} className={`flex items-center justify-between py-4 font-serif text-2xl ${isActive(n.href) ? "text-bordo" : "text-tinta"}`}>
-                          {n.label}
+                          <T>{n.label}</T>
                           <ArrowRight size={16} className="text-tinta-soft" />
                         </Link>
                       )}
@@ -217,8 +218,7 @@ export function Header({ families, categories, topbar, logoUrl, whatsapp }: Prop
               </nav>
               <div className="grid gap-3 p-5">
                 <a href={waLink(whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
-                  <MessageCircle size={16} /> Escribinos por WhatsApp
-                </a>
+                  <MessageCircle size={16} /><T>{" Escribinos por WhatsApp"}</T></a>
               </div>
             </motion.aside>
           </motion.div>
@@ -233,22 +233,20 @@ function MobileCatalog({ byFamily }: { byFamily: (Family & { cats: Category[] })
   const [open, setOpen] = useState(false);
   return (
     <div>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between py-4 font-serif text-2xl text-tinta">
-        Catálogo
-        <ChevronDown size={18} className={`text-tinta-soft transition-transform ${open ? "rotate-180" : ""}`} />
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between py-4 font-serif text-2xl text-tinta"><T>{"Catálogo"}</T><ChevronDown size={18} className={`text-tinta-soft transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-            <Link href="/catalogo" className="mb-4 block text-xs font-bold tracking-[0.16em] text-bordo uppercase">Ver catálogo completo →</Link>
+            <Link href="/catalogo" className="mb-4 block text-xs font-bold tracking-[0.16em] text-bordo uppercase"><T>{"Ver catálogo completo →"}</T></Link>
             {byFamily.map((f) => (
               <div key={f.slug} className="mb-5">
-                <p className="eyebrow">{f.name}</p>
+                <p className="eyebrow"><T>{f.name}</T></p>
                 <ul className="mt-2 grid grid-cols-1 gap-1.5">
                   {f.cats.map((c) => (
                     <li key={c.slug}>
                       <Link href={`/catalogo/${c.slug}`} className="block py-1 text-[0.95rem] text-tinta">
-                        {c.name}
+                        <T>{c.name}</T>
                       </Link>
                     </li>
                   ))}

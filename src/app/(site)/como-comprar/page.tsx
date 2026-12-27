@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, Images, ListChecks, MessageCircle, BadgeCheck, Truck } from "lucide-react";
@@ -31,17 +32,17 @@ export default function HowToBuyPage() {
                 <li className="list-none">
                   <span className="font-serif text-6xl italic text-rosa transition-colors duration-500 group-hover:text-ciruela">{String(i + 1).padStart(2, "0")}</span>
                   <s.icon size={26} strokeWidth={1.2} className="absolute right-8 top-10 text-ciruela md:right-10" />
-                  <h2 className="mt-6 font-serif text-2xl leading-tight text-tinta">{s.t}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-tinta-soft">{s.d}</p>
+                  <h2 className="mt-6 font-serif text-2xl leading-tight text-tinta"><T>{s.t}</T></h2>
+                  <p className="mt-3 text-sm leading-relaxed text-tinta-soft"><T>{s.d}</T></p>
                 </li>
               </Reveal>
             ))}
           </ol>
           <Reveal className="mt-14 flex flex-col items-center gap-4 text-center">
-            <p className="font-serif text-3xl text-bordo">¿Listo para empezar?</p>
+            <p className="font-serif text-3xl text-bordo"><T>{"¿Listo para empezar?"}</T></p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/catalogo" className="btn btn-primary">Explorar catálogo</Link>
-              <Link href="/preguntas-frecuentes" className="btn btn-outline">Preguntas frecuentes</Link>
+              <Link href="/catalogo" className="btn btn-primary"><T>{"Explorar catálogo"}</T></Link>
+              <Link href="/preguntas-frecuentes" className="btn btn-outline"><T>{"Preguntas frecuentes"}</T></Link>
             </div>
           </Reveal>
         </div>

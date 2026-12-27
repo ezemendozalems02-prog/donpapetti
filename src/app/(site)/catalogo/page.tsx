@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -35,13 +36,12 @@ export default async function CatalogPage() {
           <div className="container-dp">
             <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="eyebrow">{f.cats.length} {f.cats.length === 1 ? "categoría" : "categorías"}</p>
-                <h2 className="mt-3 text-3xl text-bordo md:text-4xl">{f.name}</h2>
-                <p className="mt-2 text-tinta-soft">{f.description}</p>
+                <p className="eyebrow">{f.cats.length} <T>{f.cats.length === 1 ? "categoría" : "categorías"}</T></p>
+                <h2 className="mt-3 text-3xl text-bordo md:text-4xl"><T>{f.name}</T></h2>
+                <p className="mt-2 text-tinta-soft"><T>{f.description}</T></p>
               </div>
               {f.cats.length > 1 && (
-                <Link href={`/catalogo/${FAMILY_ROUTES[f.slug]}`} className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-bordo uppercase link-underline">
-                  Ver {f.name.toLowerCase()} <ArrowRight size={14} />
+                <Link href={`/catalogo/${FAMILY_ROUTES[f.slug]}`} className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-bordo uppercase link-underline"><T v={{ x: f.name.toLowerCase() }}>{"Ver {x}"}</T> <ArrowRight size={14} />
                 </Link>
               )}
             </Reveal>

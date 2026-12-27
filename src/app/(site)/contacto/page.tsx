@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 import { getSettings } from "@/lib/data";
@@ -30,11 +31,11 @@ export default async function ContactPage() {
         <div className="container-dp grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <div className="bg-bordo p-8 text-crema md:p-10">
-              <p className="eyebrow !text-rosa">La forma más rápida</p>
-              <p className="mt-3 font-serif text-3xl leading-tight">Escribinos por WhatsApp</p>
-              <p className="mt-3 text-sm text-crema/80">Consultas, pedidos y cotizaciones en un mensaje.</p>
+              <p className="eyebrow !text-rosa"><T>{"La forma más rápida"}</T></p>
+              <p className="mt-3 font-serif text-3xl leading-tight"><T>{"Escribinos por WhatsApp"}</T></p>
+              <p className="mt-3 text-sm text-crema/80"><T>{"Consultas, pedidos y cotizaciones en un mensaje."}</T></p>
               <a href={waLink(s.whatsapp, "Hola Don Armando, quisiera hacer una consulta.")} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-7">
-                <MessageCircle size={16} /> {s.whatsapp ? `+${s.whatsapp}` : "Abrir WhatsApp"}
+                <MessageCircle size={16} /> {s.whatsapp ? `+${s.whatsapp}` : <T>{"Abrir WhatsApp"}</T>}
               </a>
             </div>
             {rows.length > 0 && (
@@ -43,7 +44,7 @@ export default async function ContactPage() {
                   <li key={r.label} className="flex items-start gap-4 py-5">
                     <r.icon size={20} strokeWidth={1.4} className="mt-0.5 shrink-0 text-ciruela" />
                     <div>
-                      <p className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase">{r.label}</p>
+                      <p className="text-[0.62rem] font-bold tracking-[0.16em] text-tinta-soft uppercase"><T>{r.label}</T></p>
                       {r.href ? <a href={r.href} className="mt-1 block break-all text-tinta hover:text-bordo">{r.value}</a> : <p className="mt-1 whitespace-pre-line text-tinta">{r.value}</p>}
                     </div>
                   </li>
@@ -53,8 +54,8 @@ export default async function ContactPage() {
             <SocialLinks settings={s} dark className="mt-8" />
           </div>
           <div className="paper-texture p-6 md:p-10">
-            <h2 className="font-serif text-3xl text-bordo">Formulario de contacto</h2>
-            <p className="mt-2 mb-8 text-sm text-tinta-soft">Dejanos tu mensaje y te respondemos a la brevedad.</p>
+            <h2 className="font-serif text-3xl text-bordo"><T>{"Formulario de contacto"}</T></h2>
+            <p className="mt-2 mb-8 text-sm text-tinta-soft"><T>{"Dejanos tu mensaje y te respondemos a la brevedad."}</T></p>
             <InquiryForm kind="contacto" whatsapp={s.whatsapp} />
           </div>
         </div>

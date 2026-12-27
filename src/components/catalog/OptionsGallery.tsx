@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/i18n/T";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, X } from "lucide-react";
 
@@ -29,12 +30,11 @@ export function OptionsGallery({ images, alt }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={`${alt} (${i + 1} de ${images.length})`} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="mx-auto block h-auto w-full" />
             <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 bg-white/95 px-3 py-1.5 text-[0.7rem] font-bold tracking-[0.12em] text-bordo uppercase shadow transition-opacity md:opacity-0 md:group-hover:opacity-100">
-              <Maximize2 size={13} /> Ampliar
-            </span>
+              <Maximize2 size={13} /><T>{" Ampliar"}</T></span>
           </button>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-tinta-soft">Tocá una imagen para ampliarla y hacer zoom. Los colores pueden variar levemente según la pantalla.</p>
+      <p className="mt-4 text-center text-xs text-tinta-soft"><T>{"Tocá una imagen para ampliarla y hacer zoom. Los colores pueden variar levemente según la pantalla."}</T></p>
       {open !== null && <Lightbox images={images} alt={alt} start={open} onClose={() => setOpen(null)} />}
     </>
   );
@@ -163,7 +163,7 @@ function Lightbox({ images, alt, start, onClose }: Props & { start: number; onCl
     <div className="fixed inset-0 z-[80] flex flex-col bg-black/90" role="dialog" aria-modal="true" aria-label={`${alt}, visor de imagen`}>
       <div className="flex items-center justify-between gap-3 p-3 text-white">
         <p className="px-2 text-sm">
-          {index + 1} / {images.length} <span className="ml-2 hidden text-white/60 sm:inline">Rueda, +/− o pellizco para zoom · arrastrá para moverte</span>
+          {index + 1} / {images.length} <span className="ml-2 hidden text-white/60 sm:inline"><T>{"Rueda, +/− o pellizco para zoom · arrastrá para moverte"}</T></span>
         </p>
         <div className="flex items-center gap-2">
           <button type="button" className={btn} onClick={() => zoomAt(1 / 1.5)} disabled={scale <= MIN} aria-label="Alejar"><Minus size={18} /></button>

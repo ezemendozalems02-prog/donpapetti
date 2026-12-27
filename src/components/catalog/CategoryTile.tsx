@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -38,8 +39,8 @@ export function CategoryTile({ c, count, size = "md" }: { c: Category; count?: n
       </div>
       <div className="relative flex items-end justify-between gap-4 border-t border-linea p-5">
         <div>
-          <h3 className="font-serif text-[1.45rem] leading-tight text-tinta transition-colors group-hover:text-bordo">{c.name}</h3>
-          <p className="mt-1 text-[0.8rem] text-tinta-soft">{c.tagline}{typeof count === "number" ? ` · ${count} productos` : ""}</p>
+          <h3 className="font-serif text-[1.45rem] leading-tight text-tinta transition-colors group-hover:text-bordo"><T>{c.name}</T></h3>
+          <p className="mt-1 text-[0.8rem] text-tinta-soft"><T>{c.tagline}</T>{typeof count === "number" ? ` · ${count} productos` : ""}</p>
         </div>
         <span className="grid size-10 shrink-0 place-items-center rounded-full border border-linea text-bordo transition-all duration-500 group-hover:border-bordo group-hover:bg-bordo group-hover:text-crema">
           <ArrowRight size={16} className="transition-transform duration-500 group-hover:-rotate-45" />

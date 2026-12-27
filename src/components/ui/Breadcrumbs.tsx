@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -17,11 +18,11 @@ export function Breadcrumbs({ items, light = false }: { items: Crumb[]; light?: 
             {i > 0 && <ChevronRight size={12} className="opacity-50" aria-hidden />}
             {c.href && i < items.length - 1 ? (
               <Link href={c.href} className="link-underline hover:text-bordo">
-                {c.label}
+                <T>{c.label}</T>
               </Link>
             ) : (
               <span aria-current={i === items.length - 1 ? "page" : undefined} className={light ? "text-crema" : "text-tinta"}>
-                {c.label}
+                <T>{c.label}</T>
               </span>
             )}
           </li>

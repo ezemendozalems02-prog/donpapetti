@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
@@ -29,14 +30,14 @@ export default function FaqPage() {
             {FAQ.map((f) => (
               <details key={f.q} className="group py-2">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-serif text-xl text-tinta marker:hidden md:text-2xl [&::-webkit-details-marker]:hidden">
-                  {f.q}
+                  <T>{f.q}</T>
                   <span className="grid size-8 shrink-0 place-items-center rounded-full border border-linea text-bordo transition-transform duration-300 group-open:rotate-45">+</span>
                 </summary>
-                <p className="pb-5 pr-12 leading-relaxed text-tinta-soft">{f.a}</p>
+                <p className="pb-5 pr-12 leading-relaxed text-tinta-soft"><T>{f.a}</T></p>
               </details>
             ))}
           </div>
-          <p className="mt-10 text-center text-tinta-soft">¿No encontrás tu respuesta? <Link href="/contacto" className="font-semibold text-bordo underline">Escribinos</Link>.</p>
+          <p className="mt-10 text-center text-tinta-soft"><T>{"¿No encontrás tu respuesta? "}</T><Link href="/contacto" className="font-semibold text-bordo underline"><T>{"Escribinos"}</T></Link>.</p>
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

@@ -1,3 +1,5 @@
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { T } from "@/components/i18n/T";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/layout/Preloader";
@@ -21,11 +23,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   };
   return (
     <>
+      <LanguageProvider>
       <ToastProvider>
         <Preloader />
-        <a href="#contenido" className="sr-only z-[70] bg-bordo px-4 py-2 text-crema focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          Saltar al contenido
-        </a>
+        <a href="#contenido" className="sr-only z-[70] bg-bordo px-4 py-2 text-crema focus:not-sr-only focus:fixed focus:left-4 focus:top-4"><T>{"Saltar al contenido"}</T></a>
         <Header families={getFamilies()} categories={categories} topbar={settings.topbar_message} logoUrl={settings.logo_url} whatsapp={settings.whatsapp} />
         <main id="contenido" className="flex-1">
           {children}
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <WhatsAppFloat number={settings.whatsapp} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </ToastProvider>
+      </LanguageProvider>
     </>
   );
 }

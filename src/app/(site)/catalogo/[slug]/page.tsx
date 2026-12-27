@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,13 +53,12 @@ export default async function CategoryPage({ params }: PageProps<"/catalogo/[slu
           <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Catálogo", href: "/catalogo" }, { label: cat.name }]} />
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="eyebrow">Categoría {String(cat.number).padStart(2, "0")}</p>
-              <h1 className="mt-3 text-[2.8rem] leading-[1] text-bordo md:text-[4.4rem]">{cat.name}</h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-tinta-soft md:text-lg">{cat.description}</p>
+              <p className="eyebrow"><T>{"Categoría "}</T>{String(cat.number).padStart(2, "0")}</p>
+              <h1 className="mt-3 text-[2.8rem] leading-[1] text-bordo md:text-[4.4rem]"><T>{cat.name}</T></h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-tinta-soft md:text-lg"><T>{cat.description}</T></p>
             </div>
             <a href={consult} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp shrink-0">
-              <MessageCircle size={16} /> Consultar por WhatsApp
-            </a>
+              <MessageCircle size={16} /><T>{" Consultar por WhatsApp"}</T></a>
           </div>
         </div>
       </section>
@@ -70,8 +70,8 @@ export default async function CategoryPage({ params }: PageProps<"/catalogo/[slu
           ) : swatches.length >= 8 ? (
             <div>
               <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif text-2xl text-bordo">Carta de colores</h2>
-                <p className="hidden text-xs text-tinta-soft sm:block">Referencia visual aproximada. El tono real puede variar.</p>
+                <h2 className="font-serif text-2xl text-bordo"><T>{"Carta de colores"}</T></h2>
+                <p className="hidden text-xs text-tinta-soft sm:block"><T>{"Referencia visual aproximada. El tono real puede variar."}</T></p>
               </div>
               <ul className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12">
                 {swatches.map((p) => (
@@ -90,11 +90,10 @@ export default async function CategoryPage({ params }: PageProps<"/catalogo/[slu
           ) : (
             <div className="flex flex-col items-center gap-4 border border-dashed border-linea bg-crema-200/40 px-6 py-20 text-center">
               <ImageIcon size={34} strokeWidth={1.2} className="text-ciruela" />
-              <p className="font-serif text-2xl text-bordo">Muy pronto vas a ver acá todas las opciones.</p>
-              <p className="max-w-md text-sm text-tinta-soft">Mientras tanto, escribinos y te enviamos los modelos, colores y presentaciones disponibles.</p>
+              <p className="font-serif text-2xl text-bordo"><T>{"Muy pronto vas a ver acá todas las opciones."}</T></p>
+              <p className="max-w-md text-sm text-tinta-soft"><T>{"Mientras tanto, escribinos y te enviamos los modelos, colores y presentaciones disponibles."}</T></p>
               <a href={consult} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-2">
-                <MessageCircle size={16} /> Pedir opciones por WhatsApp
-              </a>
+                <MessageCircle size={16} /><T>{" Pedir opciones por WhatsApp"}</T></a>
             </div>
           )}
         </div>
@@ -104,9 +103,8 @@ export default async function CategoryPage({ params }: PageProps<"/catalogo/[slu
         <section className="bg-crema-200/50 py-16 md:py-20">
           <div className="container-dp">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="text-3xl text-bordo md:text-4xl">También en {getFamilies().find((f) => f.slug === cat.family)?.name.toLowerCase()}</h2>
-              <Link href="/catalogo" className="hidden items-center gap-2 text-xs font-bold tracking-[0.16em] text-bordo uppercase link-underline sm:inline-flex">
-                Todo el catálogo <ArrowRight size={14} />
+              <h2 className="text-3xl text-bordo md:text-4xl"><T v={{ x: getFamilies().find((f) => f.slug === cat.family)?.name.toLowerCase() ?? "" }}>{"También en {x}"}</T></h2>
+              <Link href="/catalogo" className="hidden items-center gap-2 text-xs font-bold tracking-[0.16em] text-bordo uppercase link-underline sm:inline-flex"><T>{"Todo el catálogo "}</T><ArrowRight size={14} />
               </Link>
             </div>
             <div className="mt-8 grid gap-px bg-linea sm:grid-cols-2 lg:grid-cols-4">
